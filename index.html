@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Christian Cattaneo — Builder</title>
+  <title>Christian Cattaneo — AI Engineer &amp; Builder</title>
   <meta name="description" content="Full-stack engineer and AI builder. Shipping products at the intersection of AI agents, developer tools, and growth automation.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -337,6 +337,10 @@
     .card-link svg { width: 12px; height: 12px; }
     .card-footer-row .card-link { margin-left: auto; }
 
+    /* ── ABOUT ── */
+    .about-text { max-width: 720px; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
+    .about-text strong { color: var(--gold); font-weight: 600; }
+
     /* ── FOOTER ── */
     footer {
       display: flex; align-items: center; justify-content: space-between;
@@ -378,6 +382,7 @@
   <nav>
     <div class="nav-brand">Christian Cattaneo</div>
     <div class="nav-links">
+      <a href="#about">About</a>
       <a href="#products">Projects</a>
       <a href="https://github.com/christiancattaneo" target="_blank">GitHub</a>
       <a href="https://x.com/cattaaaneo" target="_blank" class="nav-cta">Follow on X →</a>
@@ -410,7 +415,7 @@
   <div class="stats">
     <div class="stats-inner">
       <div class="stat">
-        <span class="stat-val"><span>15</span></span>
+        <span class="stat-val"><span>19</span></span>
         <div class="stat-label">Products Shipped</div>
       </div>
       <div class="stat">
@@ -430,6 +435,20 @@
 
   <!-- MAIN -->
   <main>
+
+    <!-- About -->
+    <div class="wrap" id="about">
+      <div class="sec-header">
+        <span class="sec-ornament"></span>
+        <span class="sec-title">About</span>
+        <div class="sec-line"></div>
+      </div>
+      <p class="about-text">
+        I'm Christian Cattaneo, an AI engineer based in Austin, TX. I completed the
+        <strong>Gauntlet AI</strong> bootcamp and graduated at the top of its first cohort.
+        I build and ship products across AI agents, developer tools, and health.
+      </p>
+    </div>
 
     <!-- Projects -->
     <div class="wrap" id="products">
@@ -566,7 +585,7 @@
             <div class="card-name">Primal Diet</div>
             <div class="card-domain">theprimaldiet.com</div>
           </div></div>
-          <div class="card-desc">Coming soon.</div>
+          <div class="card-desc">A reference for the work of Aajonus Vonderplanitz: terrain theory, raw nutrition, and what he taught on food and health.</div>
           <div class="card-footer-row">
             <a class="card-link" href="https://theprimaldiet.com" target="_blank">Visit → <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
@@ -602,6 +621,50 @@
           <div class="card-desc">Checks row-level security, tenant leaks, and unsafe migrations.</div>
           <div class="card-footer-row">
             <a class="card-link" href="https://jimmy-sage.vercel.app" target="_blank">Visit → <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </div>
+
+        <div class="card" style="animation-delay:.64s">
+          <div class="card-head"><div class="card-icon">✚</div><div>
+            <div class="card-name">Alternative Health</div>
+            <div class="card-domain">alternativehealth.com</div>
+          </div></div>
+          <div class="card-desc">Decodes lab data, analyzes ingredients, and tracks contaminants across health products. Every score is published with its methodology.</div>
+          <div class="card-footer-row">
+            <a class="card-link" href="https://alternativehealth.com" target="_blank">Visit → <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </div>
+
+        <div class="card" style="animation-delay:.68s">
+          <div class="card-head"><div class="card-icon">⌂</div><div>
+            <div class="card-name">Natural Homes</div>
+            <div class="card-domain">naturalhomes.com</div>
+          </div></div>
+          <div class="card-desc">Build, buy, and live in homes made with natural materials, cleaner air and water, daylight, and quieter nights.</div>
+          <div class="card-footer-row">
+            <a class="card-link" href="https://naturalhomes.com" target="_blank">Visit → <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </div>
+
+        <div class="card" style="animation-delay:.72s">
+          <div class="card-head"><div class="card-icon">❦</div><div>
+            <div class="card-name">Natural Clothes</div>
+            <div class="card-domain">naturalclothes.com</div>
+          </div></div>
+          <div class="card-desc">Natural-fiber clothing, each piece rated out of 100 for what it is made of, from the fabric to the thread.</div>
+          <div class="card-footer-row">
+            <a class="card-link" href="https://naturalclothes.com" target="_blank">Visit → <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </div>
+
+        <div class="card" style="animation-delay:.76s">
+          <div class="card-head"><div class="card-icon">◈</div><div>
+            <div class="card-name">Natural Gyms</div>
+            <div class="card-domain">naturalgyms.com</div>
+          </div></div>
+          <div class="card-desc">Non-toxic home gym gear in wood, steel, cork, wool, hemp and leather, with the plastic named where there is some.</div>
+          <div class="card-footer-row">
+            <a class="card-link" href="https://naturalgyms.com" target="_blank">Visit → <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </div>
 
