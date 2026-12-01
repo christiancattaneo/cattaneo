@@ -1,840 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Christian Cattaneo — AI Engineer &amp; Builder</title>
-  <meta name="description" content="Full-stack engineer and AI builder. Shipping products at the intersection of AI agents, developer tools, and growth automation.">
+  <title>Christian Cattaneo — AI Engineer</title>
+  <meta name="description" content="Christian Cattaneo is an AI engineer in Austin, TX, building Primal Diet, Alternative Health, Natural Homes, Natural Clothes and Natural Gyms.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:      #fafaf7;
-      --bg2:     #f5f3ee;
-      --surface: #ffffff;
-      --border:  rgba(180,140,60,0.15);
-      --border2: rgba(217,119,6,0.35);
-      --ink:     #110d00;
-      --ink-2:   #5c440a;
-      --ink-3:   #a07830;
-      --gold:    #c47f0a;
-      --gold2:   #e8950e;
-      --gold3:   #f5be3a;
-      --sun:     #fde68a;
-      --ember:   #c2410c;
-      --green:   #15803d;
-      --red:     #b91c1c;
-      --radius:  13px;
-      --shadow:  0 1px 3px rgba(160,100,10,.06), 0 4px 16px rgba(160,100,10,.05);
-      --shadow-md: 0 4px 24px rgba(160,100,10,.10);
-    }
-
-    html { scroll-behavior: smooth; }
+    :root { --ink:#111111; --muted:#666666; --line:#e5e5e5; --bg:#ffffff; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: 'Space Grotesk', sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 16px; line-height: 1.65;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { max-width: 720px; margin: 0 auto; padding: 120px 24px 72px; }
+
+    header { display: flex; align-items: center; gap: 24px; }
+    .portrait {
+      width: 112px; height: 112px; border-radius: 14px; object-fit: cover; flex: none;
+      border: 1px solid var(--line);
+    }
+    h1 {
+      font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+      font-weight: 400; font-size: 44px; line-height: 1.1; letter-spacing: -0.015em;
+    }
+    .sub { color: var(--muted); font-size: 15px; margin-top: 6px; }
+
+    section { margin-top: 72px; }
+    .label {
+      font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--muted); padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    }
+    .about {
+      font-family: 'Newsreader', Georgia, serif; font-size: 21px; line-height: 1.6;
+      margin-top: 24px; color: var(--ink);
     }
 
-    /* ── SUBTLE WARM TEXTURE ── */
-    body::before {
-      content: '';
-      position: fixed; inset: 0; z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 100% 60% at 50% 0%, rgba(253,230,138,.18) 0%, transparent 65%),
-        radial-gradient(ellipse 60% 40% at 20% 80%, rgba(245,158,11,.06) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 40% at 80% 90%, rgba(234,88,12,.05) 0%, transparent 60%);
+    .rows { list-style: none; }
+    .row {
+      display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 24px;
+      padding: 22px 0; border-bottom: 1px solid var(--line);
     }
+    .row .name { font-weight: 500; font-size: 16px; }
+    .row .domain { color: var(--muted); font-size: 14px; margin-left: 10px; font-weight: 400; }
+    .row .desc { color: var(--muted); font-size: 15px; margin-top: 4px; max-width: 540px; }
+    .row .arrow { color: var(--muted); transition: transform .15s ease, color .15s ease; font-size: 16px; }
+    .row:hover .arrow { color: var(--ink); transform: translateX(3px); }
+    .row:hover .name { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
-    nav, main, footer, .hero, .stats { position: relative; z-index: 1; }
+    footer { margin-top: 80px; display: flex; gap: 24px; font-size: 14px; color: var(--muted); }
+    footer a:hover { color: var(--ink); }
 
-    /* ── NAV ── */
-    nav {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 40px; height: 62px;
-      border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(250,250,247,0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-    .nav-brand {
-      font-weight: 700; font-size: 15px;
-      color: var(--ink); letter-spacing: -.3px;
-    }
-    .nav-links { display: flex; align-items: center; gap: 6px; }
-    .nav-links a {
-      font-size: 13px; font-weight: 500; color: var(--ink-2);
-      text-decoration: none; padding: 5px 12px; border-radius: 8px;
-      transition: color .15s, background .15s;
-    }
-    .nav-links a:hover { color: var(--gold); background: rgba(217,119,6,.06); }
-    .nav-cta {
-      background: var(--ink) !important; color: var(--bg) !important;
-    }
-    .nav-cta:hover { background: #2a1e00 !important; }
-
-    /* ── HERO ── */
-    .hero {
-      max-width: 780px; margin: 0 auto;
-      padding: 52px 24px 32px;
-      text-align: center;
-    }
-
-    /* Torus canvas + solar corona */
-    .canvas-wrap {
-      width: 100%; max-width: 460px;
-      margin: 0 auto 32px;
-      position: relative;
-    }
-    .solar-corona {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 340px; height: 200px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse,
-        rgba(251,191,36,.28) 0%,
-        rgba(245,158,11,.14) 35%,
-        rgba(234,88,12,.05) 65%,
-        transparent 80%);
-      filter: blur(28px);
-      animation: solarPulse 5s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes solarPulse {
-      0%,100% { opacity:.75; transform:translate(-50%,-50%) scale(1); }
-      50%      { opacity:1;   transform:translate(-50%,-50%) scale(1.12); }
-    }
-    #torus-canvas {
-      width: 100%; height: 320px;
-      display: block; position: relative; z-index: 1;
-      cursor: grab;
-      touch-action: none; /* prevent browser scroll hijack on mobile */
-    }
-    #torus-canvas:active { cursor: grabbing; }
-    @media (max-width: 480px) { #torus-canvas { height: 280px; } }
-
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: 7px;
-      color: var(--gold); font-size: 11.5px; font-weight: 700;
-      padding: 5px 14px; border-radius: 100px;
-      background: rgba(217,119,6,.08);
-      border: 1px solid rgba(217,119,6,.22);
-      margin-bottom: 20px; letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-    .sun-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--gold2);
-      box-shadow: 0 0 6px var(--gold2), 0 0 14px rgba(245,158,11,.4);
-      animation: sunPulse 3s ease-in-out infinite;
-    }
-    @keyframes sunPulse {
-      0%,100% { box-shadow: 0 0 6px var(--gold2), 0 0 14px rgba(245,158,11,.35); }
-      50%      { box-shadow: 0 0 10px var(--gold2), 0 0 24px rgba(245,158,11,.55); }
-    }
-
-    .hero h1 {
-      font-size: clamp(34px, 5.5vw, 58px);
-      font-weight: 700; letter-spacing: -1.5px; line-height: 1.1;
-      margin-bottom: 16px; color: var(--ink);
-    }
-    .hero h1 .sol {
-      background: linear-gradient(135deg, #c47f0a 0%, #e8950e 40%, #f5be3a 70%, #c2410c 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-      background-size: 200% auto;
-      animation: solShift 8s linear infinite;
-      filter: drop-shadow(0 1px 12px rgba(217,119,6,.25));
-    }
-    @keyframes solShift {
-      0%   { background-position: 0% center; }
-      100% { background-position: 200% center; }
-    }
-    .hero-sub {
-      font-size: 16.5px; color: var(--ink-2); line-height: 1.75;
-      max-width: 520px; margin: 0 auto 28px;
-    }
-    .hero-btns {
-      display: flex; align-items: center; justify-content: center;
-      gap: 10px; flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-family: inherit; font-size: 14px; font-weight: 600;
-      padding: 10px 22px; border-radius: 10px; cursor: pointer;
-      text-decoration: none; transition: all .2s; border: none;
-    }
-    .btn-gold {
-      background: var(--ink); color: #fff;
-    }
-    .btn-gold:hover { background: #2a1e00; transform: translateY(-1px); box-shadow: var(--shadow-md); }
-    .btn-outline {
-      background: transparent; color: var(--ink-2);
-      border: 1.5px solid var(--border2);
-    }
-    .btn-outline:hover { border-color: var(--gold); color: var(--gold); background: rgba(217,119,6,.04); }
-
-    /* ── STATS ── */
-    .stats {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: var(--bg2);
-    }
-    .stats-inner {
-      max-width: 900px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(4,1fr);
-      padding: 0 24px;
-    }
-    .stat {
-      padding: 24px 16px; text-align: center;
-      border-right: 1px solid var(--border);
-    }
-    .stat:last-child { border-right: none; }
-    .stat-val {
-      display: block; font-size: 26px; font-weight: 700;
-      letter-spacing: -1px; color: var(--ink); margin-bottom: 4px;
-    }
-    .stat-val span { color: var(--gold); }
-    .stat-label { font-size: 11px; color: var(--ink-3); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-    @media (max-width: 640px) {
-      .stats-inner { grid-template-columns: repeat(2,1fr); }
-      .stat:nth-child(2) { border-right: none; }
-    }
-
-    /* ── LAYOUT ── */
-    main { max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
-    .wrap { padding-top: 56px; }
-
-    /* ── SECTION HEADER ── */
-    .sec-header {
-      display: flex; align-items: center; gap: 16px;
-      margin-bottom: 22px;
-    }
-    .sec-ornament {
-      width: 5px; height: 5px; border-radius: 1px;
-      background: var(--gold); transform: rotate(45deg);
-      flex-shrink: 0;
-    }
-    .sec-title {
-      font-size: 11px; font-weight: 700; letter-spacing: .14em;
-      text-transform: uppercase; color: var(--gold);
-      white-space: nowrap;
-    }
-    .sec-line {
-      flex: 1; height: 1px;
-      background: linear-gradient(90deg, var(--border2), transparent);
-    }
-
-    /* ── GRID ── */
-    .grid   { display: grid; gap: 14px; }
-    .grid-3 { grid-template-columns: repeat(3,1fr); }
-    @media (max-width: 900px) { .grid-3 { grid-template-columns: repeat(2,1fr); } }
-    @media (max-width: 560px) { .grid-3 { grid-template-columns: 1fr; } }
-
-    /* ── CARDS ── */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: flex; flex-direction: column; gap: 12px;
-      box-shadow: var(--shadow);
-      position: relative; overflow: hidden;
-      transform-style: preserve-3d;
-      transition: box-shadow .25s, border-color .25s, transform .18s;
-      will-change: transform;
-      animation: cardIn .5s cubic-bezier(.22,.68,0,1.2) both;
-      animation-play-state: paused;
-    }
-    @keyframes cardIn {
-      from { opacity: 0; transform: translateY(18px) scale(.98); }
-      to   { opacity: 1; transform: none; }
-    }
-    /* Solar shimmer on hover */
-    .card::before {
-      content: ''; position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(circle at var(--mx,50%) var(--my,50%),
-        rgba(245,190,58,.08) 0%,
-        rgba(217,119,6,.04) 50%,
-        transparent 70%);
-      opacity: 0; transition: opacity .3s; z-index: 0;
-    }
-    .card:hover::before { opacity: 1; }
-    .card:hover {
-      border-color: rgba(217,119,6,.3);
-      box-shadow: var(--shadow-md), 0 0 0 1px rgba(245,158,11,.1);
-    }
-    .card > * { position: relative; z-index: 1; }
-
-    .card-wide { grid-column: span 2; }
-    @media (max-width: 900px) { .card-wide { grid-column: span 1; } }
-
-    .card-head { display: flex; align-items: flex-start; gap: 12px; }
-    .card-icon {
-      width: 40px; height: 40px; flex-shrink: 0;
-      border-radius: 10px;
-      background: rgba(245,190,58,.10);
-      border: 1px solid rgba(217,119,6,.18);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px;
-    }
-    .card-name {
-      font-size: 15px; font-weight: 700;
-      color: var(--ink); letter-spacing: -.25px;
-    }
-    .card-domain {
-      font-size: 11px; color: var(--ink-3);
-      font-family: 'JetBrains Mono', monospace; margin-top: 2px;
-    }
-    .card-desc {
-      font-size: 13.5px; color: var(--ink-2); line-height: 1.68; flex: 1;
-    }
-
-    /* ── TAGS ── */
-    .card-tags { display: flex; flex-wrap: wrap; gap: 5px; }
-    .tag {
-      font-size: 10.5px; font-weight: 600; letter-spacing: .04em;
-      padding: 3px 8px; border-radius: 5px;
-      background: var(--bg2); color: var(--ink-3);
-      border: 1px solid var(--border);
-    }
-    .tag-gold   { background: rgba(245,190,58,.10); color: #92600a; border-color: rgba(245,158,11,.25); }
-    .tag-ember  { background: rgba(194,65,12,.07);  color: #9a3412; border-color: rgba(234,88,12,.2); }
-    .tag-green  { background: rgba(21,128,61,.07);  color: #166534; border-color: rgba(34,197,94,.2); }
-    .tag-purple { background: rgba(109,40,217,.06); color: #6d28d9; border-color: rgba(139,92,246,.2); }
-    .tag-sky    { background: rgba(3,105,161,.06);  color: #075985; border-color: rgba(56,189,248,.2); }
-    .tag-red    { background: rgba(185,28,28,.06);  color: #991b1b; border-color: rgba(248,113,113,.2); }
-
-    /* ── CARD FOOTER ── */
-    .card-footer-row {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-top: auto; padding-top: 4px;
-      border-top: 1px solid var(--border);
-    }
-    .card-status {
-      display: flex; align-items: center; gap: 5px;
-      font-size: 11.5px; color: var(--ink-3); font-weight: 500;
-    }
-    .status-dot { width: 6px; height: 6px; border-radius: 50%; }
-    .status-live { background: #16a34a; box-shadow: 0 0 5px rgba(22,163,74,.4); }
-    .status-oss  { background: var(--gold2); box-shadow: 0 0 5px rgba(245,158,11,.4); }
-    .status-wip  { background: #ea580c; box-shadow: 0 0 5px rgba(234,88,12,.4); }
-    .card-link {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-size: 12.5px; font-weight: 600;
-      color: var(--gold); text-decoration: none;
-      transition: color .15s, gap .15s;
-    }
-    .card-link:hover { color: var(--ember); gap: 7px; }
-    .card-link svg { width: 12px; height: 12px; }
-    .card-footer-row .card-link { margin-left: auto; }
-
-    /* ── ABOUT ── */
-    .about-text { max-width: 720px; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
-    .about-text strong { color: var(--gold); font-weight: 600; }
-
-    /* ── FOOTER ── */
-    footer {
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 16px; padding: 26px 40px;
-      border-top: 1px solid var(--border);
-      background: var(--bg2);
-    }
-    .footer-left { font-size: 13px; color: var(--ink-3); }
-    .footer-links { display: flex; gap: 20px; }
-    .footer-links a {
-      font-size: 12.5px; color: var(--ink-3); text-decoration: none;
-      font-weight: 500; transition: color .15s;
-    }
-    .footer-links a:hover { color: var(--gold); }
-
-    /* ── MOBILE ── */
-    @media (max-width: 768px) {
-      nav { padding: 0 18px; }
-      .nav-links a:not(.nav-cta) { display: none; }
-      .hero { padding: 40px 18px 28px; }
-      .canvas-wrap { max-width: 320px; }
-      .hero h1 { font-size: 30px; }
-      .hero-sub { font-size: 14.5px; }
-      main { padding: 0 16px 60px; }
-      .wrap { padding-top: 44px; }
-      footer { padding: 20px 18px; }
-      .solar-corona { width: 240px; height: 160px; }
-    }
-    @media (max-width: 400px) {
-      .stats-inner { grid-template-columns: repeat(2,1fr); }
-      .stat { padding: 16px 10px; }
-      .stat-val { font-size: 21px; }
+    @media (max-width: 560px) {
+      .page { padding: 64px 20px 48px; }
+      header { flex-direction: column; align-items: flex-start; gap: 18px; }
+      h1 { font-size: 36px; }
+      .about { font-size: 19px; }
+      .row { gap: 12px; }
+      .row .domain { display: block; margin: 2px 0 0; }
     }
   </style>
 </head>
 <body>
-
-  <!-- NAV -->
-  <nav>
-    <div class="nav-brand">Christian Cattaneo</div>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#products">Projects</a>
-      <a href="https://github.com/christiancattaneo" target="_blank">GitHub</a>
-      <a href="https://x.com/cattaaaneo" target="_blank" class="nav-cta">Follow on X →</a>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <div class="hero">
-    <div class="canvas-wrap">
-      <div class="solar-corona"></div>
-      <canvas id="torus-canvas"></canvas>
-    </div>
-    <div class="hero-eyebrow">
-      <span class="sun-dot"></span>
-      Building in Austin, TX
-    </div>
-    <h1>Full-stack AI<br>engineer &amp; <span class="sol">builder</span></h1>
-    <p class="hero-sub">
-      Shipping monetized products at the intersection of AI agents,
-      developer tools, and growth automation.
-    </p>
-    <div class="hero-btns">
-      <a class="btn btn-gold" href="#products">Projects</a>
-      <a class="btn btn-outline" href="https://github.com/christiancattaneo" target="_blank">GitHub</a>
-      <a class="btn btn-outline" href="https://x.com/cattaaaneo" target="_blank">X / Twitter</a>
-    </div>
-  </div>
-
-  <!-- STATS -->
-  <div class="stats">
-    <div class="stats-inner">
-      <div class="stat">
-        <span class="stat-val"><span>5</span></span>
-        <div class="stat-label">Live Products</div>
+  <main class="page">
+    <header>
+      <img class="portrait" src="portrait.jpg" alt="Portrait of Christian Cattaneo" width="112" height="112">
+      <div>
+        <h1>Christian Cattaneo</h1>
+        <p class="sub">AI Engineer · Austin, TX</p>
       </div>
-      <div class="stat">
-        <span class="stat-val"><span>3</span>+</span>
-        <div class="stat-label">OSS Libraries</div>
-      </div>
-      <div class="stat">
-        <span class="stat-val"><span>5</span>+ yrs</span>
-        <div class="stat-label">Shipping Software</div>
-      </div>
-      <div class="stat">
-        <span class="stat-val">AI<span>-first</span></span>
-        <div class="stat-label">Stack</div>
-      </div>
-    </div>
-  </div>
+    </header>
 
-  <!-- MAIN -->
-  <main>
-
-    <!-- About -->
-    <div class="wrap" id="about">
-      <div class="sec-header">
-        <span class="sec-ornament"></span>
-        <span class="sec-title">About</span>
-        <div class="sec-line"></div>
-      </div>
-      <p class="about-text">
-        I'm Christian Cattaneo, an AI engineer based in Austin, TX. I completed the
-        <strong>Gauntlet AI</strong> bootcamp and graduated at the top of its first cohort.
-        I build and ship products across AI agents, developer tools, and health.
+    <section>
+      <div class="label">About</div>
+      <p class="about">
+        I’m an AI engineer based in Austin. I graduated at the top of the first cohort of the
+        Gauntlet AI bootcamp, spent two years building at Founders and Alpha, and was previously
+        an engineer at Scientific Systems.
       </p>
-    </div>
+    </section>
 
-    <!-- Projects -->
-    <div class="wrap" id="products">
-      <div class="sec-header">
-        <span class="sec-ornament"></span>
-        <span class="sec-title">Projects</span>
-        <div class="sec-line"></div>
-      </div>
-      <div class="grid grid-3">
+    <section>
+      <div class="label">Projects</div>
+      <ul class="rows">
+        <li><a class="row" href="https://theprimaldiet.com" target="_blank" rel="noopener">
+          <div><span class="name">Primal Diet</span><span class="domain">theprimaldiet.com</span>
+          <p class="desc">A reference for the work of Aajonus Vonderplanitz: terrain theory, raw nutrition, and what he taught on food and health.</p></div>
+          <span class="arrow">→</span></a></li>
+        <li><a class="row" href="https://alternativehealth.com" target="_blank" rel="noopener">
+          <div><span class="name">Alternative Health</span><span class="domain">alternativehealth.com</span>
+          <p class="desc">Decodes lab data, analyzes ingredients, and tracks contaminants across health products, with every score’s methodology published.</p></div>
+          <span class="arrow">→</span></a></li>
+        <li><a class="row" href="https://naturalhomes.com" target="_blank" rel="noopener">
+          <div><span class="name">Natural Homes</span><span class="domain">naturalhomes.com</span>
+          <p class="desc">Build, buy, and live in homes made with natural materials, cleaner air and water, daylight, and quieter nights.</p></div>
+          <span class="arrow">→</span></a></li>
+        <li><a class="row" href="https://naturalclothes.com" target="_blank" rel="noopener">
+          <div><span class="name">Natural Clothes</span><span class="domain">naturalclothes.com</span>
+          <p class="desc">Natural-fiber clothing, each piece rated out of 100 for what it is made of, from the fabric to the thread.</p></div>
+          <span class="arrow">→</span></a></li>
+        <li><a class="row" href="https://naturalgyms.com" target="_blank" rel="noopener">
+          <div><span class="name">Natural Gyms</span><span class="domain">naturalgyms.com</span>
+          <p class="desc">Non-toxic home gym gear in wood, steel, cork, wool, hemp and leather, with the plastic named where there is some.</p></div>
+          <span class="arrow">→</span></a></li>
+      </ul>
+    </section>
 
-        <div class="card" style="animation-delay:.04s">
-          <div class="card-head"><div class="card-icon">◦</div><div>
-            <div class="card-name">Primal Diet</div>
-            <div class="card-domain">theprimaldiet.com</div>
-          </div></div>
-          <div class="card-desc">A reference for the work of Aajonus Vonderplanitz: terrain theory, raw nutrition, and what he taught on food and health.</div>
-          <div class="card-footer-row">
-            <a class="card-link" href="https://theprimaldiet.com" target="_blank">Visit → <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          </div>
-        </div>
-
-        <div class="card" style="animation-delay:.08s">
-          <div class="card-head"><div class="card-icon">✚</div><div>
-            <div class="card-name">Alternative Health</div>
-            <div class="card-domain">alternativehealth.com</div>
-          </div></div>
-          <div class="card-desc">Decodes lab data, analyzes ingredients, and tracks contaminants across health products. Every score is published with its methodology.</div>
-          <div class="card-footer-row">
-            <a class="card-link" href="https://alternativehealth.com" target="_blank">Visit → <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          </div>
-        </div>
-
-        <div class="card" style="animation-delay:.12s">
-          <div class="card-head"><div class="card-icon">⌂</div><div>
-            <div class="card-name">Natural Homes</div>
-            <div class="card-domain">naturalhomes.com</div>
-          </div></div>
-          <div class="card-desc">Build, buy, and live in homes made with natural materials, cleaner air and water, daylight, and quieter nights.</div>
-          <div class="card-footer-row">
-            <a class="card-link" href="https://naturalhomes.com" target="_blank">Visit → <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          </div>
-        </div>
-
-        <div class="card" style="animation-delay:.16s">
-          <div class="card-head"><div class="card-icon">❦</div><div>
-            <div class="card-name">Natural Clothes</div>
-            <div class="card-domain">naturalclothes.com</div>
-          </div></div>
-          <div class="card-desc">Natural-fiber clothing, each piece rated out of 100 for what it is made of, from the fabric to the thread.</div>
-          <div class="card-footer-row">
-            <a class="card-link" href="https://naturalclothes.com" target="_blank">Visit → <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          </div>
-        </div>
-
-        <div class="card" style="animation-delay:.20s">
-          <div class="card-head"><div class="card-icon">◈</div><div>
-            <div class="card-name">Natural Gyms</div>
-            <div class="card-domain">naturalgyms.com</div>
-          </div></div>
-          <div class="card-desc">Non-toxic home gym gear in wood, steel, cork, wool, hemp and leather, with the plastic named where there is some.</div>
-          <div class="card-footer-row">
-            <a class="card-link" href="https://naturalgyms.com" target="_blank">Visit → <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
+    <footer>
+      <a href="https://github.com/christiancattaneo" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://x.com/chiefhype" target="_blank" rel="noopener">X</a>
+      <a href="mailto:christiandcattaneo@gmail.com">Email</a>
+    </footer>
   </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-left">
-      <strong style="color:var(--ink-2)">Christian Cattaneo</strong> · Full-Stack AI Engineer · Austin, TX
-    </div>
-    <div class="footer-links">
-      <a href="https://github.com/christiancattaneo" target="_blank">GitHub</a>
-      <a href="https://x.com/cattaaaneo" target="_blank">X / Twitter</a>
-    </div>
-  </footer>
-
-  <!-- THREE.JS — Convergence.sh torus technique, solar palette -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script>
-  (function() {
-    const canvas = document.getElementById('torus-canvas');
-    const wrap   = canvas.parentElement;
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    const scene  = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-    // Slight elevation angle like convergence.sh
-    camera.position.set(0, 1.2, 5.5);
-    camera.lookAt(0, 0, 0);
-
-    function resize() {
-      const w = wrap.clientWidth;
-      const h = parseInt(getComputedStyle(canvas).height) || 320;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    }
-
-    // ── TOROIDAL VORTEX FIELD (Tesla / vortex ring / smoke ring physics) ───
-    //
-    // A toroidal field is NOT a torus shape with particles on its surface.
-    // It is a FLOW PATTERN — the same pattern as a smoke ring, a vortex ring,
-    // or Tesla's understanding of electromagnetic circulation.
-    //
-    // The flow: particles rise through the center hole (poloidal up),
-    // fountain outward over the top, curl down the outside, gather at the
-    // bottom, and get pulled back up through the center hole.
-    // This creates the distinctive "apple core" / vortex ring appearance.
-    //
-    // TWO simultaneous circulations:
-    //   Poloidal (θ): through the hole, over the top, down the outside, back up
-    //   Toroidal (φ): spinning around the ring axis
-    //
-    // Position on a streamline at parameter t:
-    //   φ(t) = φ₀ + ω_tor · t          (toroidal spin)
-    //   θ(t) = θ₀ + ω_pol · t          (poloidal circulation — the "apple" flow)
-    //   r = R_maj + R_min·cos(θ)        (distance from axis)
-    //
-    // The ratio ω_pol/ω_tor controls the helical winding.
-    // Golden ratio → streamlines never close, fill the field ergodically.
-
-    // Horn torus: R_maj < R_min → hole pinches closed → apple/sphere shape
-    // At R_maj=0: sphere. At R_maj=R_min: horn torus (hole just closed).
-    // R_maj=0.35, R_min=1.2 gives the classic toroidal field / apple core look.
-    const R_maj = 1.1;
-    const R_min = 0.95;
-
-    // Convert poloidal/toroidal angles → 3D position
-    function fieldPoint(phi, theta) {
-      const r = R_maj + R_min * Math.cos(theta);
-      return [
-        r * Math.cos(phi),
-        R_min * Math.sin(theta),   // poloidal component — this is the "through the hole" flow
-        r * Math.sin(phi),
-      ];
-    }
-
-    // Group
-    const group = new THREE.Group();
-    group.quaternion.setFromEuler(new THREE.Euler(0.4, 0, 0));
-    scene.add(group);
-
-    // ── FIELD STRUCTURE ───────────────────────────────────────────────────
-
-    // 1. CENTRAL AXIS — the magnetic axis, the "energetic point"
-    // In a tokamak/Tesla toroidal field, the central solenoid axis is the
-    // source point — all field energy emanates from here.
-    // Rendered as a vertical glowing line through the center hole.
-    {
-      const pts = [new THREE.Vector3(0, -2.5, 0), new THREE.Vector3(0, 2.5, 0)];
-      const geo = new THREE.BufferGeometry().setFromPoints(pts);
-      group.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 })));
-      // Wider glow halo around the axis
-      const geo2 = new THREE.BufferGeometry().setFromPoints(pts);
-      group.add(new THREE.Line(geo2, new THREE.LineBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.3 })));
-    }
-
-    // 2. HELICAL FIELD LINES — traced streamlines showing energy contortion
-    // Each line makes multiple helical winds around the torus.
-    // These are what show the field being "contorted around" the structure.
-    // q = winding number (poloidal turns per toroidal turn)
-    const fieldLineCount = 12;
-    const fieldLineGeos = [];
-    for (let i = 0; i < fieldLineCount; i++) {
-      const phi0  = (i / fieldLineCount) * Math.PI * 2;
-      const q     = 1.618 + i * 0.15; // different winding per line → spread of flux surfaces
-      const steps = 512;
-      const pts   = [];
-      for (let s = 0; s <= steps; s++) {
-        const t   = (s / steps) * Math.PI * 2 * 3; // 3 full toroidal revolutions
-        const phi = phi0 + t;
-        const theta = q * t;
-        const [x, y, z] = fieldPoint(phi, theta);
-        pts.push(new THREE.Vector3(x, y, z));
-      }
-      const geo = new THREE.BufferGeometry().setFromPoints(pts);
-      // Alternate between bright gold and warm white for visual depth
-      const color = i % 3 === 0 ? 0xffffff : i % 3 === 1 ? 0xfbbf24 : 0xfde68a;
-      const opacity = 0.55 - i * 0.02;
-      const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity });
-      const line = new THREE.Line(geo, mat);
-      fieldLineGeos.push({ line, mat, baseOpacity: opacity });
-      group.add(line);
-    }
-
-    // 3. POLOIDAL LOOPS — show the circulation through the center
-    // Fewer, just 6 — to show the "through center" path clearly
-    const poloidalCount = 6;
-    for (let i = 0; i < poloidalCount; i++) {
-      const phi = (i / poloidalCount) * Math.PI * 2;
-      const pts = [];
-      for (let j = 0; j <= 64; j++) {
-        const theta = (j / 64) * Math.PI * 2;
-        const [x, y, z] = fieldPoint(phi, theta);
-        pts.push(new THREE.Vector3(x, y, z));
-      }
-      const geo = new THREE.BufferGeometry().setFromPoints(pts);
-      group.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xd97706, transparent: true, opacity: 0.18 })));
-    }
-
-    const lines = [], lineData = [];
-    const linesA = [], lineDataA = [];
-
-    // ── 6000 PARTICLES — streaming along vortex field lines ──────────────
-    // Each particle follows a helical streamline:
-    //   φ advances at ω_tor (toroidal)
-    //   θ advances at ω_pol (poloidal — the "apple core" circulation)
-    // Golden ratio winding → ergodic fill of the whole field
-    const pCount = 12000;
-    const pPos   = new Float32Array(pCount * 3);
-    const pCol   = new Float32Array(pCount * 3);
-    const pState = [];
-    const GOLDEN = 1.6180339887;
-
-    for (let i = 0; i < pCount; i++) {
-      const phi   = Math.random() * Math.PI * 2;
-      const theta = Math.random() * Math.PI * 2;
-      // Poloidal speed — the circulation through the hole
-      // Positive = up through center, over top, down outside
-      const w_pol = (0.8 + 0.6 * Math.random());
-      // Toroidal speed — spinning around the ring
-      const w_tor = w_pol / (GOLDEN + (Math.random() - 0.5) * 0.3);
-
-      pState.push({ phi, theta, w_pol, w_tor });
-      const [x, y, z] = fieldPoint(phi, theta);
-      pPos[3*i] = x; pPos[3*i+1] = y; pPos[3*i+2] = z;
-
-      // Color by poloidal position — hottest at top (theta≈π/2, rising through hole)
-      // cool deep amber on outside (theta≈0), bright gold on inside/top
-      const poloidalHeat = 0.5 + 0.5 * Math.sin(theta); // 0=outside, 1=inside/top
-      if (poloidalHeat > 0.75) {
-        // Hot inner flow — white-gold
-        pCol[3*i] = 1.0; pCol[3*i+1] = 0.97; pCol[3*i+2] = 0.80;
-      } else if (poloidalHeat > 0.4) {
-        // Mid flow — bright gold
-        pCol[3*i] = 0.98; pCol[3*i+1] = 0.78; pCol[3*i+2] = 0.20;
-      } else {
-        // Outer/cooling flow — deep amber
-        pCol[3*i] = 0.85; pCol[3*i+1] = 0.42; pCol[3*i+2] = 0.04;
-      }
-    }
-
-    const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    pGeo.setAttribute('color',    new THREE.BufferAttribute(pCol, 3));
-    const pMat = new THREE.PointsMaterial({
-      size: 0.06,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.9,
-      sizeAttenuation: true,
-    });
-    const particles = new THREE.Points(pGeo, pMat);
-    group.add(particles);
-
-    // ── EXACT CONVERGENCE.SH INTERACTION MODEL ────────────────────────────
-    // Source-extracted from their lazy-loaded React Three Fiber chunk
-    const yAxis = new THREE.Vector3(0, 1, 0);
-    const xAxis = new THREE.Vector3(1, 0, 0);
-    const IDENTITY = new THREE.Quaternion(); // cached identity
-
-    // lastQuat: the quaternion delta from the last drag move.
-    // Slerped toward identity each frame for smooth deceleration.
-    const lastQuat = new THREE.Quaternion(); // starts as identity
-
-    let dragging = false;
-    let prevX = 0, prevY = 0;
-
-    // pointerdown on canvas — start drag + capture so pointermove/pointerup
-    // fire on window even outside the canvas; preventDefault stops page scroll
-    canvas.addEventListener('pointerdown', e => {
-      e.preventDefault();
-      dragging = true;
-      prevX = e.clientX; prevY = e.clientY;
-      lastQuat.identity();
-      canvas.style.cursor = 'grabbing';
-      try { canvas.setPointerCapture(e.pointerId); } catch(_) {}
-    }, { passive: false });
-
-    // pointermove on WINDOW — higher sensitivity on touch (pointer.width > 1 = finger)
-    window.addEventListener('pointermove', e => {
-      if (!dragging) return;
-      e.preventDefault();
-      const dx = e.clientX - prevX;
-      const dy = e.clientY - prevY;
-      const sens = (e.pointerType === 'touch') ? 0.012 : 0.005;
-      const qY = new THREE.Quaternion().setFromAxisAngle(yAxis, sens * dx);
-      const qX = new THREE.Quaternion().setFromAxisAngle(xAxis, sens * dy);
-      const delta = qY.multiply(qX);
-      group.quaternion.premultiply(delta);
-      lastQuat.copy(delta);
-      prevX = e.clientX; prevY = e.clientY;
-    }, { passive: false });
-
-    // pointerup on WINDOW — catches release anywhere on screen
-    window.addEventListener('pointerup', () => {
-      if (!dragging) return;
-      dragging = false;
-      canvas.style.cursor = 'grab';
-    });
-
-    resize();
-    window.addEventListener('resize', resize);
-
-    // ── ANIMATION LOOP (exact convergence.sh useFrame logic) ─────────────
-    let elapsed = 0;
-    let lastTime = performance.now();
-
-    function animate() {
-      requestAnimationFrame(animate);
-      const now = performance.now();
-      const dt  = Math.min((now - lastTime) / 1000, 0.05); // seconds, capped
-      lastTime  = now;
-      elapsed  += dt;
-
-      // ── Drag inertia + auto-rotate (exact hQ useFrame) ──
-      if (!dragging) {
-        // Slerp lastQuat toward identity by 0.05 each frame (convergence.sh: r.current.slerp(new Quat, 0.05))
-        lastQuat.slerp(IDENTITY, 0.05);
-        group.quaternion.premultiply(lastQuat);
-
-        // If inertia has fully died (angle < 0.001 rad), switch to gentle auto-rotate
-        // convergence.sh: 2*acos(min(1,|w|)) < 0.001 → rotate by 0.1*deltaTime
-        const angle = 2 * Math.acos(Math.min(1, Math.abs(lastQuat.w)));
-        if (angle < 0.001) {
-          const autoQ = new THREE.Quaternion().setFromAxisAngle(yAxis, 0.1 * dt);
-          group.quaternion.premultiply(autoQ);
-        }
-      }
-
-      // ── Pulse field lines — energy intensity oscillation ──
-      for (let i = 0; i < fieldLineGeos.length; i++) {
-        const { mat, baseOpacity } = fieldLineGeos[i];
-        // Each field line pulses at a slightly different frequency
-        const pulse = 0.5 + 0.5 * Math.sin(elapsed * (1.2 + i * 0.15) + i * 0.8);
-        mat.opacity = baseOpacity * (0.5 + 0.6 * pulse);
-      }
-
-      // ── Update particles — vortex ring / Tesla toroidal flow ──
-      // θ (poloidal) drives the "apple core" circulation: up through hole, over, down outside
-      // φ (toroidal) drives the spin around the ring axis
-      for (let i = 0; i < pCount; i++) {
-        const s = pState[i];
-        s.theta += s.w_pol * dt;   // poloidal circulation — the defining flow
-        s.phi   += s.w_tor * dt;   // toroidal spin
-        const [x, y, z] = fieldPoint(s.phi, s.theta);
-        pPos[3*i] = x; pPos[3*i+1] = y; pPos[3*i+2] = z;
-      }
-      pGeo.attributes.position.needsUpdate = true;
-
-      renderer.render(scene, camera);
-    }
-    animate();
-  })();
-
-  // ── 3D CARD TILT ─────────────────────────────────────────────────────────
-  document.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width  - 0.5;
-      const y = (e.clientY - r.top)  / r.height - 0.5;
-      card.style.transform = `perspective(900px) rotateY(${x*8}deg) rotateX(${-y*6}deg) translateZ(4px)`;
-      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width  * 100) + '%');
-      card.style.setProperty('--my', ((e.clientY - r.top)  / r.height * 100) + '%');
-    });
-    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-  });
-
-  // ── SCROLL REVEAL ─────────────────────────────────────────────────────────
-  (function() {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.style.animationPlayState = 'running'; io.unobserve(e.target); }
-      });
-    }, { threshold: 0, rootMargin: '0px 0px -20px 0px' });
-    document.querySelectorAll('.card').forEach(c => {
-      c.style.animationPlayState = 'paused'; io.observe(c);
-    });
-    setTimeout(() => document.querySelectorAll('.card').forEach(c => c.style.animationPlayState = 'running'), 1500);
-  })();
-  </script>
 </body>
 </html>
