@@ -1,0 +1,24 @@
+# Christian Cattaneo
+
+> AI engineer based in Austin, TX. Personal site: https://cattaneo.ai/
+
+## About
+
+Christian studied Computer Engineering and Computer Science at Northeastern and was in Gauntlet AI's first cohort. He has been a lead engineer at Founders School and an AI engineer at Alpha School, and before that spent two years building autonomous systems for defense at Scientific Systems.
+
+## Projects
+
+- [Safe & Sound](https://safeandsound.dev): Written-permission, read-only public-surface and data-leak checks for Austin businesses and software teams.
+- [Outros](https://outros.io): An iPhone app that turns your clips into a video. Swipe to keep the good ones, and the pauses and filler words are cut for you. In beta on TestFlight.
+- [Primal Diet](https://theprimaldiet.com): A reference for the work of Aajonus Vonderplanitz: terrain theory, raw nutrition, and what he taught on food and health.
+- [Alternative Health](https://alternativehealth.io): Decodes lab data, analyzes ingredients, and tracks contaminants across health products, with every score's methodology published.
+- [Natural Homes](https://naturalhomes.com): Build, buy, and live in homes made with natural materials, cleaner air and water, daylight, and quieter nights.
+- [Natural Clothes](https://naturalclothes.com): Natural-fiber clothing, each piece rated out of 100 for what it is made of, from the fabric to the thread.
+- [Natural Gyms](https://naturalgyms.com): Non-toxic home gym gear in wood, steel, cork, wool, hemp and leather, with the plastic named where there is some.
+- [Cosign](https://cosign.finance): Invest from $100 in the creators and local businesses you already believe in. Opening soon in Austin.
+- [Vril](https://vril.app): You can't stop what's coming.
+
+## Links
+
+- GitHub: https://github.com/christiancattaneo
+- X: https://x.com/chiefhype
